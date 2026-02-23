@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+    <title>Home</title>
+</head>
+<body>
+<section class="min-vh-100 theme-dark-2-deep d-flex justify-content-center align-items-center">
+    <div class="text-center text-light">
+        <h1 class="fs-1 fw-bold">Welcome to Smart Contact Manager</h1>
+        <p class="lead">A simple app to manage your contacts securely and easily.</p>
+        <a class="btn btn-primary" th:href="@{/register}">Get Started</a>
+    </div>
+</section>
+</body>
+</html>

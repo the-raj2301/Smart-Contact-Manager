@@ -1,0 +1,45 @@
+.theme-dark-1 {
+  background-color: #1e1e2f;  /* Deep charcoal */
+  color: #e0e0e0;
+}
+.theme-dark-2 {
+  background-color: #121e28;  /* Almost black with a blue tint */
+  color: #cfd8dc;
+}
+
+.theme-dark-2-light {
+  background-color: #1c2b3a;  /* Slightly lighter blue-grey */
+  color: #e0e8ed;
+}
+
+.theme-dark-2-mid {
+  background-color: #101a22;  /* Slightly darker than base */
+  color: #ccd9e0;
+}
+
+.theme-dark-2-deep {
+  background-color: #0b1218;  /* Deepest tone */
+  color: #bfcad1;
+}
+
+.theme-dark-3 {
+  background-color: #2c2233;  /* Dark eggplant */
+  color: #d6c3e5;
+}
+.theme-dark-4 {
+  background-color: #1a1a1a;  /* True dark with a hint of olive */
+  color: #cccccc;
+}
+
+.theme-dark-2-deep input::placeholder{
+  color: #9ba9b2;
+}
+
+.theme-dark-2-deep textarea::placeholder {
+  color: #9ba9b2;
+}
+
+.theme-dark-2-mid thead tr tb{
+  background-color: #2c2233;  /* Dark eggplant */
+  color: #bfcad1;
+}

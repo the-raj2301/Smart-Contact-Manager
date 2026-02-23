@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{dashboard/dashboard-base::layout(~{::section})}">
+<head>
+    <title>Settings</title>
+</head>
+
+<body>
+<section class="custom-main theme-dark-2-deep min-vh-100">
+    <div class="container mt-4">
+
+        <h2 class="text-center mb-4">Settings</h2>
+        <hr>
+
+			<div class="row justify-content-center">
+				<div class="col-md-6">
+					<div class="tab-content">
+
+						<!-- Security -->
+
+						<div class="card bg-dark text-light shadow border-secondary">
+							<div class="card-body">
+								<h4 class="mb-3 text-center">Security</h4>
+
+								<form th:action="@{/dashboard/update-password}" method="post">
+
+									<div class="mb-3">
+										<label class="form-label">Current Password</label> <input
+											type="password" name="oldPassword"
+											class="form-control bg-dark text-light border-secondary">
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label">New Password</label> <input
+											type="password" name="newPassword"
+											class="form-control bg-dark text-light border-secondary">
+									</div>
+
+									<button class="btn btn-outline-warning fw-bold">
+										<i class="bi bi-shield-lock"></i> Update Password
+									</button>
+								</form>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+</section>
+</body>
+</html>

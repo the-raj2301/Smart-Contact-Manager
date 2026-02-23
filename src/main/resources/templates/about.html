@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us</title>
+</head>
+<body>
+  <section class="custom-main theme-dark-2-deep py-5 min-vh-100 text-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">About Smart Contact Manager</h2>
+        <p class="text-secondary">Your trusted platform for secure contact organization</p>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4">
+          <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg" alt="About Us" class="img-fluid rounded shadow" />
+        </div>
+        <div class="col-md-6">
+          <h4 class="mb-3">Why Choose Us?</h4>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Secure contact storage</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Easy-to-use interface</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Dark mode friendly design</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Completely responsive</li>
+          </ul>
+          <p class="mt-3">Smart Contact Manager helps you manage your personal and professional contacts all in one place — fast, safe, and intuitive.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a th:href="@{/register}" class="btn btn-warning px-4 py-2 fw-semibold">Get Started</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

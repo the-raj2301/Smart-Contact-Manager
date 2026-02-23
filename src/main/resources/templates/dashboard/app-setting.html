@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{dashboard/dashboard-base::layout(~{::section})}">
+<head>
+    <title>Settings</title>
+</head>
+
+<body>
+<section class="custom-main theme-dark-2-deep min-vh-100">
+    <div class="container mt-4">
+
+        <h2 class="text-center mb-4 text-center">Settings</h2>
+        <hr>
+
+			<div class="row justify-content-center">
+				<div class="col-md-6">
+					<div class="tab-content">
+
+						<!-- App Settings -->
+						<div class="card bg-dark text-light shadow border-secondary">
+							<div class="card-body">
+								<h4 class="mb-3 text-center">Application Settings</h4>
+
+								<div class="mb-3">
+									<label class="form-label">Default Contacts Sort</label> <select
+										class="form-select bg-dark text-light border-secondary">
+										<option>Name (A–Z)</option>
+										<option>Newest First</option>
+										<option>Oldest First</option>
+										<option>Favorites First</option>
+									</select>
+								</div>
+
+								<div class="mb-3">
+									<label class="form-label">Items per Page</label> <select
+										class="form-select bg-dark text-light border-secondary">
+										<option>10</option>
+										<option>20</option>
+										<option>50</option>
+									</select>
+								</div>
+
+								<button class="btn btn-outline-info fw-bold">
+									<i class="bi bi-gear"></i> Save App Settings
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+</section>
+</body>
+</html>

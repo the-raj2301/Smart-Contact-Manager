@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{dashboard/dashboard-base::layout(~{::section})}">
+<head>
+<title th:text=${title}>Raj - Profile</title>
+</head>
+<body>
+	<section class="custom-main theme-dark-2-deep min-vh-100">
+		<div class="container mt-4">
+			<h1 class="text-center mb-3">My Profile</h1>
+			<hr />
+			<div class="row justify-content-center">
+				<div class="col-md-8">
+					<div class="card bg-dark text-light shadow-lg border-secondary">
+						<div class="card-body">
+
+							<div class="d-flex align-items-center gap-3">
+
+								<!-- User Profile Image -->
+								<img th:src="@{/images/person-circle-wh.svg}" alt="Profile Pic"
+									class="rounded-circle border border-secondary primary"
+									style="width: 120px; height: 120px; object-fit: cover;">
+
+
+								<!-- User Info -->
+								<div>
+									<h4 th:text="${user.name}">User Name</h4>
+									<p class="m-0 text-secondary" th:text="${user.email}">Email</p>
+									<p class="m-0" th:text="${user.about}">About user</p>
+								</div>
+
+								<!-- Edit Profile Button -->
+								<div class="ms-auto">
+									<a th:href="@{/dashboard/settings/account}"
+										class="btn btn-outline-warning btn-sm fw-bold"> <i
+										class="bi bi-pencil-square"></i> Edit Profile
+									</a>
+								</div>
+
+							</div>
+
+							<hr class="text-secondary">
+
+							<!-- Extra Details Row -->
+							<div class="row text-light">
+
+								<div class="col-md-4 mb-3">
+									<h6 class="text-secondary">Contacts Saved</h6>
+									<p class="fs-5" th:text="${contactCount}">0</p>
+								</div>
+
+								<div class="col-md-4 mb-3">
+									<h6 class="text-secondary">Joined On</h6>
+									<p
+										th:text="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd MMM yyyy') : 'N/A'}">
+										01 Jan 2025</p>
+								</div>
+
+								<div class="col-md-4 mb-3">
+									<h6 class="text-secondary">Last Updated</h6>
+									<p
+										th:text="${user.updatedAt != null ? #temporals.format(user.updatedAt, 'dd MMM yyyy') : 'N/A'}">
+										01 Jan 2025</p>
+								</div>
+
+								<div class="col-md-4 mb-3">
+									<h6 class="text-secondary">Role</h6>
+
+									<p>
+										<span th:if="${user.role == 'ROLE_USER'}">USER</span> <span
+											th:if="${user.role != 'ROLE_USER'}">ADMIN</span>
+									</p>
+								</div>
+
+								<div class="col-md-4 mb-3">
+									<h6 class="text-secondary">Account Status</h6>
+									<p>
+										<span th:if="${user.enabled}" class="badge bg-success">Active</span>
+										<span th:if="${!user.enabled}" class="badge bg-danger">Disabled</span>
+									</p>
+								</div>
+
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

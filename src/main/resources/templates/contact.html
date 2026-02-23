@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us</title>
+</head>
+<body>
+  <section class="custom-main theme-dark-2-deep py-5 min-vh-100 text-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Get in Touch</h2>
+        <p class="text-secondary">We'd love to hear from you! Fill out the form below or reach us directly.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <form th:action="@{/contact}" method="post" class="theme-dark">
+            <div class="mb-3">
+              <label for="name" class="form-label">Your Name</label>
+              <input type="text" class="form-control bg-dark text-light border-secondary" id="name" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control bg-dark text-light border-secondary" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" class="form-control bg-dark text-light border-secondary" id="subject" name="subject" placeholder="Feedback / Query / Support" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control bg-dark text-light border-secondary" id="message" name="message" rows="8" placeholder="Type your message here..." required></textarea>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-warning fw-semibold">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="row mt-5 text-center">
+        <div class="col-md-6">
+          <h5><i class="bi bi-envelope"></i> Email</h5>
+          <p class="text-secondary">the.raj2301@gmail.com</p>
+        </div>
+        <div class="col-md-6">
+          <h5><i class="bi bi-telephone"></i> Phone</h5>
+          <p class="text-secondary">+91 7738339185</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

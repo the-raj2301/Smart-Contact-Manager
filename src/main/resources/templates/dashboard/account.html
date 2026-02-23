@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{dashboard/dashboard-base::layout(~{::section})}">
+<head>
+<title>Settings</title>
+</head>
+
+<body>
+	<section class="custom-main theme-dark-2-deep min-vh-100">
+		<div class="container mt-4">
+			<h2 class="text-center mb-4">Settings</h2>
+			<hr>
+			<div class="row justify-content-center">
+				<div class="col-md-6 ">
+
+					<!-- Account Settings -->
+					<div class="card bg-dark text-light shadow border-secondary">
+						<div class="card-body">
+
+							<h4 class="mb-3 text-center">Account Details</h4>
+							<form th:action="@{/dashboard/update-profile}" method="post"
+								enctype="multipart/form-data">
+
+								<!-- 								<div class="row text-center justify-content-center ">
+									<div class="col-md-4">
+										<img th:src="@{/images/person-circle-wh.svg}"
+											class="rounded-circle mb-3 border border-secondary"
+											style="width: 120px; height: 120px; object-fit: cover;">
+									</div>
+
+								</div> -->
+
+								<div class="row justify-content-center text-center">
+									<div class="col-md-4 d-flex justify-content-center">
+
+										<div class="position-relative profile-wrapper">
+
+											<!-- Profile Image -->
+											<img th:src="@{/images/person-circle-wh.svg}"
+												class="rounded-circle border border-secondary"
+												style="width: 120px; height: 120px; object-fit: cover;">
+
+											<!-- Overlay -->
+											<label for="profileImage"
+												class="profile-overlay rounded-circle"> <i
+												class="bi bi-pencil-fill"></i>
+											</label>
+
+											<!-- Hidden File Input -->
+											<input type="file" id="profileImage" name="profileImage"
+												accept="image/*" hidden>
+										</div>
+
+									</div>
+								</div>
+
+								<span id="fileSelectedText" class="text-success small d-none">
+									Image selected </span>
+
+
+
+								<div class="mb-3">
+									<label class="form-label">Full Name</label> <input type="text"
+										name="name" th:value="${user.name}"
+										class="form-control bg-dark text-light border-secondary">
+								</div>
+
+								<div class="mb-3">
+									<label class="form-label">Email Address</label> <input
+										type="email" name="email" th:value="${user.email}"
+										class="form-control bg-dark text-light border-secondary">
+								</div>
+
+								<div class="mb-3">
+									<label class="form-label">About</label>
+									<textarea name="about" rows="3"
+										class="form-control bg-dark text-light border-secondary"
+										th:text="${user.about}"></textarea>
+								</div>
+
+								<button class="btn btn-outline-warning fw-bold">
+									<i class="bi bi-save"></i> Save Changes
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+</body>
+</html>

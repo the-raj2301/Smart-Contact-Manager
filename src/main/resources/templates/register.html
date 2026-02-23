@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register Page</title>
+  </head>
+  <body>
+    <section class="custom-main theme-dark-2-deep py-5 min-vh-100">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card p-4 theme-dark-2-mid text-light shadow-lg border-0">
+              <h2 class="text-center mb-4">Create an Account</h2>
+              <div th:if="${message}" th:classappend="${message.type}" class="alert text-center" th:text="${message.content}"></div>
+              <form th:action="@{/register}" method="post" th:object="${user}">
+                
+                <div class="mb-3">
+                  <label for="name" class="form-label">Your Name</label>
+                  <input type="text" class="form-control bg-dark text-light border-secondary" id="name" th:field="*{name}" placeholder="Enter your full name" required />
+                  <div th:if="${#fields.hasErrors('name')}" class="form-text text-danger" th:errors="*{name}"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email address</label>
+                  <input type="email" class="form-control bg-dark text-light border-secondary" id="email" th:field="*{email}" placeholder="you@example.com" required />
+                  <div class="form-text text-secondary">We'll never share your email with anyone else.</div>
+                  <div th:if="${#fields.hasErrors('email')}" class="form-text text-danger" th:errors="*{email}"></div>
+                  <div th:if="${existed}" class="text-danger small" >
+                  	<p th:text="${existed}"></p>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label">Password</label>
+                  <input type="password" 
+                  class="form-control bg-dark text-light border-secondary" 
+                  id="password" 
+                  th:field="*{password}" 
+                  placeholder="Create a password" 
+                  title="Password must be at least 6 characters, include uppercase, lowercase, number, and special character"
+                  required />
+                  <div th:if="${#fields.hasErrors('password')}" class="form-text text-danger" th:errors="*{password}"></div>
+                </div>
+                            
+                <div class="mb-3">
+                  <label for="about" class="form-label">About You</label>
+                  <textarea class="form-control bg-dark text-light border-secondary" th:field="*{about}" placeholder="Tell us something" id="about" rows="8"></textarea>
+                  <div th:if="${#fields.hasErrors('about')}" class="form-text text-danger" th:errors="*{about}"></div>
+                </div>
+
+                <div class="form-check mb-4">
+                  <input type="checkbox" th:checked="${param.termsCheck != null}" class="form-check-input" id="termsCheck" name="termsCheck" required/>
+                  <label class="form-check-label" for="termsCheck">I agree to the terms & conditions</label>
+                  <div th:if="${error}" class="text-danger small">
+				    <p th:text="${error}"></p>
+				  </div>
+                </div>
+                
+
+
+                <button type="submit" class="btn btn-warning w-100">Sign Up</button>
+                <button type="reset" class="btn btn-danger w-100 mt-3">Reset</button>
+
+                <div class="text-center mt-3">
+                  <small>Already have an account? <a th:href="@{/login}" class="text-info">Login here</a></small>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
